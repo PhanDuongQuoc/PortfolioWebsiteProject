@@ -1,0 +1,26 @@
+@model BrandLogoViewModel
+
+@if (Model.Variant == "badge")
+{
+    <div class="dq-logo-badge" aria-label="DQ">
+        <svg viewBox="0 0 44 34" fill="none" xmlns="http://www.w3.org/2000/svg" class="dq-monogram-svg">
+            <path d="M5 6H14.5C20.2 6 24 9.8 24 15.5C24 21.2 20.2 25 14.5 25H5V6Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+            <circle cx="29" cy="15.5" r="9" stroke="currentColor" stroke-width="2.4"/>
+            <path d="M33.5 20.5L39.5 27.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+    </div>
+}
+else
+{
+    <span class="dq-brand dq-brand--@Model.Variant">
+        <svg viewBox="0 0 44 34" fill="none" xmlns="http://www.w3.org/2000/svg" class="dq-monogram-svg">
+            <path d="M5 6H14.5C20.2 6 24 9.8 24 15.5C24 21.2 20.2 25 14.5 25H5V6Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+            <circle cx="29" cy="15.5" r="9" stroke="currentColor" stroke-width="2.4"/>
+            <path d="M33.5 20.5L39.5 27.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        @if (Model.ShowLabel)
+        {
+            <span class="dq-brand-label">Developer Portfolio</span>
+        }
+    </span>
+}

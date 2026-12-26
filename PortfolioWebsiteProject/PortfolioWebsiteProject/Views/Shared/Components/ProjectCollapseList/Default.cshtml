@@ -1,0 +1,18 @@
+@model IReadOnlyList<ProjectCardViewModel>
+
+@if (!Model.Any())
+{
+    <div class="empty-box">
+        <p class="empty-box-title">No projects found</p>
+        <p class="empty-box-text">Try adjusting your search or add records to the <code>projects</code> table.</p>
+    </div>
+}
+else
+{
+    <div class="collapse-list" data-collapse-list>
+        @foreach (var project in Model)
+        {
+            @await Component.InvokeAsync("ProjectCollapseItem", new { model = project, isExpanded = false })
+        }
+    </div>
+}

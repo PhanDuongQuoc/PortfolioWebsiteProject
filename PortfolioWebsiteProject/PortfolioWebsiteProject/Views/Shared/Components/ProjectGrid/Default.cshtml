@@ -1,0 +1,31 @@
+@model IReadOnlyList<ProjectCardViewModel>
+
+<section class="page-shell">
+    <div class="section-bar">
+        <div class="section-bar-left">
+            <h1 class="section-title">@ViewBag.SectionTitle</h1>
+            <span class="count-pill">@Model.Count</span>
+        </div>
+        @if (!string.IsNullOrWhiteSpace(ViewBag.SectionSubtitle as string))
+        {
+            <p class="section-meta">@ViewBag.SectionSubtitle</p>
+        }
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="empty-box">
+            <p class="empty-box-title">No projects yet</p>
+            <p class="empty-box-text">Insert records into the <code>projects</code> table in PostgreSQL to see them listed here.</p>
+        </div>
+    }
+    else
+    {
+        <div class="projects-grid">
+            @foreach (var project in Model)
+            {
+                @await Component.InvokeAsync("ProjectCard", project)
+            }
+        </div>
+    }
+</section>
