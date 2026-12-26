@@ -5,9 +5,8 @@ namespace PortfolioWebsiteProject.ViewComponents;
 
 public class ProjectCollapseItemViewComponent : ViewComponent
 {
-    public IViewComponentResult Invoke(ProjectCardViewModel model, bool isExpanded = false)
+    public IViewComponentResult Invoke(ProjectCardViewModel model)
     {
-        ViewBag.IsExpanded = isExpanded;
         return View(model);
     }
 }

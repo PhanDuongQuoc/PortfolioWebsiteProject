@@ -22,7 +22,7 @@ public class AuthController : Controller
     {
         if (User.Identity?.IsAuthenticated == true)
         {
-            return RedirectToAction("Index", "Home");
+            return RedirectToAction("Index", "Projects");
         }
 
         return View(new LoginViewModel());
@@ -45,7 +45,7 @@ public class AuthController : Controller
         }
 
         await SignInUserAsync(result.User, model.RememberMe);
-        return RedirectToAction("Index", "Home");
+        return RedirectToAction("Index", "Projects");
     }
 
     [HttpGet]
@@ -53,7 +53,7 @@ public class AuthController : Controller
     {
         if (User.Identity?.IsAuthenticated == true)
         {
-            return RedirectToAction("Index", "Home");
+            return RedirectToAction("Index", "Projects");
         }
 
         return View(new RegisterViewModel());
@@ -76,7 +76,7 @@ public class AuthController : Controller
         }
 
         await SignInUserAsync(result.User, false);
-        return RedirectToAction("Index", "Home");
+        return RedirectToAction("Index", "Projects");
     }
 
     [HttpPost]

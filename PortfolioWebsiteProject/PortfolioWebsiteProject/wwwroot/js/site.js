@@ -9,7 +9,13 @@ document.addEventListener("DOMContentLoaded", function () {
             if (!input) {
                 return;
             }
-            input.type = input.type === "password" ? "text" : "password";
+            var isPassword = input.type === "password";
+            input.type = isPassword ? "text" : "password";
+            var icon = button.querySelector("i");
+            if (icon) {
+                icon.classList.toggle("fa-eye", isPassword);
+                icon.classList.toggle("fa-eye-slash", !isPassword);
+            }
         });
     });
 
@@ -20,50 +26,14 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    function setItemState(item, open) {
-        item.classList.toggle("is-open", open);
-        var trigger = item.querySelector("[data-collapse-trigger]");
-        if (trigger) {
-            trigger.setAttribute("aria-expanded", open ? "true" : "false");
-        }
-    }
-
-    function syncExpandAllLabel() {
-        var toggleAllBtn = document.querySelector("[data-collapse-all]");
-        if (!toggleAllBtn) {
-            return;
-        }
-        var items = Array.from(document.querySelectorAll("[data-collapse-item]"));
-        var allOpen = items.length > 0 && items.every(function (item) {
-            return item.classList.contains("is-open");
-        });
-        toggleAllBtn.textContent = allOpen ? "Collapse all" : "Expand all";
-    }
-
-    document.querySelectorAll("[data-collapse-trigger]").forEach(function (trigger) {
+    document.querySelectorAll("[data-projects-collapse-trigger]").forEach(function (trigger) {
         trigger.addEventListener("click", function () {
-            var item = trigger.closest("[data-collapse-item]");
-            if (!item) {
+            var box = trigger.closest("[data-projects-collapse]");
+            if (!box) {
                 return;
             }
-            var willOpen = !item.classList.contains("is-open");
-            setItemState(item, willOpen);
-            syncExpandAllLabel();
+            var isOpen = box.classList.toggle("is-open");
+            trigger.setAttribute("aria-expanded", isOpen ? "true" : "false");
         });
     });
-
-    var toggleAllBtn = document.querySelector("[data-collapse-all]");
-    if (toggleAllBtn) {
-        syncExpandAllLabel();
-        toggleAllBtn.addEventListener("click", function () {
-            var items = Array.from(document.querySelectorAll("[data-collapse-item]"));
-            var allOpen = items.every(function (item) {
-                return item.classList.contains("is-open");
-            });
-            items.forEach(function (item) {
-                setItemState(item, !allOpen);
-            });
-            syncExpandAllLabel();
-        });
-    }
 });

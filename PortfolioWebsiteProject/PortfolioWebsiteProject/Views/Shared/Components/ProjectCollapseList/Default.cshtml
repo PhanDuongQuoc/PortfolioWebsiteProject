@@ -1,18 +1,43 @@
 @model IReadOnlyList<ProjectCardViewModel>
 
-@if (!Model.Any())
-{
-    <div class="empty-box">
-        <p class="empty-box-title">No projects found</p>
-        <p class="empty-box-text">Try adjusting your search or add records to the <code>projects</code> table.</p>
+<div class="bt-collapse-box is-open" data-projects-collapse>
+    <button type="button"
+            class="bt-collapse-header"
+            data-projects-collapse-trigger
+            aria-expanded="true"
+            aria-controls="projects-collapse-panel">
+        <span class="bt-collapse-header-left">
+            <span class="bt-collapse-folder-icon">
+                <i class="fa-solid fa-folder-open"></i>
+            </span>
+            <span class="bt-collapse-title-wrap">
+                <span class="bt-collapse-title">My Projects</span>
+                <span class="bt-collapse-count">@Model.Count @(Model.Count == 1 ? "project" : "projects")</span>
+            </span>
+        </span>
+        <span class="bt-collapse-chevron" aria-hidden="true">
+            <i class="fa-solid fa-chevron-down"></i>
+        </span>
+    </button>
+
+    <div id="projects-collapse-panel" class="bt-collapse-body">
+        <div class="bt-collapse-body-inner">
+            @if (!Model.Any())
+            {
+                <div class="bt-collapse-empty">
+                    <i class="fa-regular fa-folder-open"></i>
+                    <span>No projects yet</span>
+                </div>
+            }
+            else
+            {
+                <div class="bt-project-list">
+                    @foreach (var project in Model)
+                    {
+                        @await Component.InvokeAsync("ProjectCollapseItem", project)
+                    }
+                </div>
+            }
+        </div>
     </div>
-}
-else
-{
-    <div class="collapse-list" data-collapse-list>
-        @foreach (var project in Model)
-        {
-            @await Component.InvokeAsync("ProjectCollapseItem", new { model = project, isExpanded = false })
-        }
-    </div>
-}
+</div>

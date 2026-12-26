@@ -3,48 +3,9 @@
     ViewData["Title"] = "Projects";
 }
 
-<section class="page-shell">
-    <div class="projects-toolbar">
-        <div class="section-bar-left">
-            <h1 class="section-title">Projects</h1>
-            <span class="count-pill">@Model.TotalCount</span>
-        </div>
-
-        <div class="projects-toolbar-right">
-            <form asp-controller="Projects" asp-action="Index" method="get" class="inline-filter-form">
-                <div class="inline-search-box">
-                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
-                        <circle cx="9" cy="9" r="6" />
-                        <line x1="13.5" y1="13.5" x2="17" y2="17" />
-                    </svg>
-                    <input type="text"
-                           name="q"
-                           value="@Model.SearchQuery"
-                           placeholder="Search projects..."
-                           class="inline-search-input" />
-                </div>
-
-                <label class="inline-check">
-                    <input type="checkbox"
-                           name="featured"
-                           value="true"
-                           @(Model.OnlyFeatured ? "checked" : "")
-                           onchange="this.form.submit()" />
-                    <span>Featured</span>
-                </label>
-
-                @if (!string.IsNullOrWhiteSpace(Model.SearchQuery) || Model.OnlyFeatured)
-                {
-                    <a asp-controller="Projects" asp-action="Index" class="toolbar-link">Clear</a>
-                }
-            </form>
-
-            @if (Model.Projects.Any())
-            {
-                <button type="button" class="toolbar-toggle-btn" data-collapse-all>Expand all</button>
-            }
-        </div>
+<section class="projects-stage">
+    <div class="projects-stack">
+        @await Component.InvokeAsync("ProjectCollapseList", Model.Projects)
+        @await Component.InvokeAsync("AccountBar")
     </div>
-
-    @await Component.InvokeAsync("ProjectCollapseList", Model.Projects)
 </section>
