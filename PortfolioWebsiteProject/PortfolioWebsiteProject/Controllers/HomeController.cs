@@ -1,32 +1,29 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using PortfolioWebsiteProject.Models;
+using PortfolioWebsiteProject.Services.Interfaces;
 
-namespace PortfolioWebsiteProject.Controllers
+namespace PortfolioWebsiteProject.Controllers;
+
+public class HomeController : Controller
 {
-    public class HomeController : Controller
+    private readonly IProjectService _projectService;
+
+    public HomeController(IProjectService projectService)
     {
-        private readonly ILogger<HomeController> _logger;
+        _projectService = projectService;
+    }
 
-        public HomeController(ILogger<HomeController> logger)
-        {
-            _logger = logger;
-        }
+    [HttpGet("/Home")]
+    public async Task<IActionResult> Index(CancellationToken cancellationToken)
+    {
+        var model = await _projectService.GetHomePageAsync(cancellationToken);
+        return View(model);
+    }
 
-        public IActionResult Index()
-        {
-            return View();
-        }
-
-        public IActionResult Privacy()
-        {
-            return View();
-        }
-
-        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-        public IActionResult Error()
-        {
-            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
-        }
+    [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
+    public IActionResult Error()
+    {
+        return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
     }
 }
