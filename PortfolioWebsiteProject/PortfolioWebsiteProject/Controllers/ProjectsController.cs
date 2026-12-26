@@ -1,4 +1,6 @@
+using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
+using PortfolioWebsiteProject.Models;
 using PortfolioWebsiteProject.Services.Interfaces;
 
 namespace PortfolioWebsiteProject.Controllers;
@@ -12,9 +14,16 @@ public class ProjectsController : Controller
         _projectService = projectService;
     }
 
-    public async Task<IActionResult> Index(string? q, bool featured = false, CancellationToken cancellationToken = default)
+    [HttpGet("/Projects")]
+    public async Task<IActionResult> Index(CancellationToken cancellationToken = default)
     {
-        var model = await _projectService.GetProjectsPageAsync(q, featured, cancellationToken);
+        var model = await _projectService.GetProjectsPageAsync(cancellationToken);
         return View(model);
+    }
+
+    [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
+    public IActionResult Error()
+    {
+        return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
     }
 }

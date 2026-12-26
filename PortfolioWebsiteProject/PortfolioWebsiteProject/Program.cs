@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
 using PortfolioWebsiteProject.Data;
@@ -47,7 +48,7 @@ app.UseForwardedHeaders();
 
 if (!app.Environment.IsDevelopment())
 {
-    app.UseExceptionHandler("/Home/Error");
+    app.UseExceptionHandler("/Projects/Error");
     app.UseHsts();
 }
 else
@@ -62,11 +63,11 @@ app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();
 
-app.MapGet("/", () => Results.Redirect("/Home"));
+app.MapGet("/", () => Results.Redirect("/Projects"));
 
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}");
+    pattern: "{controller=Projects}/{action=Index}/{id?}");
 
 app.Run();
 
@@ -85,6 +86,22 @@ static string? NormalizePostgresConnectionString(string? raw)
 
     var uri = new Uri(raw);
     var userInfo = uri.UserInfo.Split(':', 2);
+    var query = QueryHelpers.ParseQuery(uri.Query);
+
+    var sslMode = SslMode.Prefer;
+    if (query.TryGetValue("sslmode", out var sslValue) &&
+        Enum.TryParse<SslMode>(sslValue.ToString(), true, out var parsedSsl))
+    {
+        sslMode = parsedSsl;
+    }
+
+    var channelBinding = ChannelBinding.Prefer;
+    if (query.TryGetValue("channel_binding", out var cbValue) &&
+        Enum.TryParse<ChannelBinding>(cbValue.ToString(), true, out var parsedCb))
+    {
+        channelBinding = parsedCb;
+    }
+
     var connBuilder = new NpgsqlConnectionStringBuilder
     {
         Host = uri.Host,
@@ -92,7 +109,8 @@ static string? NormalizePostgresConnectionString(string? raw)
         Database = uri.AbsolutePath.TrimStart('/'),
         Username = Uri.UnescapeDataString(userInfo[0]),
         Password = userInfo.Length > 1 ? Uri.UnescapeDataString(userInfo[1]) : string.Empty,
-        SslMode = SslMode.Prefer
+        SslMode = sslMode,
+        ChannelBinding = channelBinding
     };
 
     return connBuilder.ConnectionString;

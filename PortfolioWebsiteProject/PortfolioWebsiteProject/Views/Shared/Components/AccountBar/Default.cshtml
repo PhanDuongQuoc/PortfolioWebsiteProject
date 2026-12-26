@@ -1,0 +1,41 @@
+@model AccountBarViewModel
+
+<div class="bt-account-bar">
+    @if (Model.IsAuthenticated)
+    {
+        <div class="bt-account-info">
+            <span class="bt-account-avatar" aria-hidden="true">
+                <i class="fa-solid fa-user"></i>
+            </span>
+            <div class="bt-account-text">
+                <span class="bt-account-name">@Model.DisplayName</span>
+                <span class="bt-account-status">Signed in</span>
+            </div>
+        </div>
+
+        <form asp-controller="Auth" asp-action="Logout" method="post" class="d-inline">
+            @Html.AntiForgeryToken()
+            <button type="submit" class="bt-logout-btn">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+            </button>
+        </form>
+    }
+    else
+    {
+        <div class="bt-account-info">
+            <span class="bt-account-avatar" aria-hidden="true">
+                <i class="fa-solid fa-code"></i>
+            </span>
+            <div class="bt-account-text">
+                <span class="bt-account-name">Boy Tech</span>
+                <span class="bt-account-status">Guest mode</span>
+            </div>
+        </div>
+
+        <a asp-controller="Auth" asp-action="Login" class="bt-signin-btn">
+            <i class="fa-solid fa-right-to-bracket"></i>
+            <span>Login</span>
+        </a>
+    }
+</div>

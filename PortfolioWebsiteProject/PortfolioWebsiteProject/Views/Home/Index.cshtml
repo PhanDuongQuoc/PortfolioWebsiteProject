@@ -1,6 +1,0 @@
-@model HomeViewModel
-@{
-    ViewData["Title"] = "Home";
-}
-
-@await Component.InvokeAsync("ProjectGrid", new { projects = Model.Projects, title = "Projects", subtitle = $"{Model.TotalCount} project{(Model.TotalCount == 1 ? "" : "s")}" })
